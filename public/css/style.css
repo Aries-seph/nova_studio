@@ -1,0 +1,624 @@
+
+/* =====================================
+   NOVA STUDIO - CREATIVE DIGITAL AGENCY
+   ===================================== */
+
+/* 1. VARIABLES ET CONFIGURATION */
+
+:root {
+    --dark: #251832;
+    --purple: #563779;
+    --lavender: #c9b8dc;
+    --cream: #f7f4ef;
+    --white: #ffffff;
+    --orange: #e99b72;
+    --grey: #817b85;
+    --border: #e5dfd8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button, input, textarea {
+    font: inherit;
+}
+
+
+/* 2. NAVIGATION */
+
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(247, 244, 239, 0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+nav {
+    min-height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    color: var(--dark);
+    white-space: nowrap;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+nav ul li a {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dark);
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--purple);
+    bottom: -7px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: var(--purple);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+
+/* 3. ACCUEIL - HERO SECTION */
+
+.hero {
+    min-height: 680px;
+    padding: 130px 12% 110px;
+    background: var(--dark);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "N";
+    position: absolute;
+    right: 7%;
+    top: 5%;
+    font-size: 420px;
+    line-height: 1;
+    font-weight: 900;
+    color: rgba(255,255,255,0.035);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(201,184,220,0.4);
+    border-radius: 50%;
+    right: 17%;
+    bottom: 12%;
+    box-shadow:
+        0 0 0 35px rgba(201,184,220,0.035),
+        0 0 0 70px rgba(201,184,220,0.025);
+    pointer-events: none;
+}
+
+.subtitle {
+    color: var(--lavender);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    animation: slideUp 0.8s ease both;
+}
+
+.hero h1 {
+    max-width: 850px;
+    font-size: clamp(48px, 7vw, 92px);
+    line-height: 1.05;
+    letter-spacing: -5px;
+    font-weight: 800;
+    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+    animation: slideUp 1s ease both;
+}
+
+.hero h1 span {
+    color: var(--lavender);
+    display: block;
+}
+
+.hero > p:not(.subtitle) {
+    max-width: 560px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #d4cbdc;
+    margin-bottom: 40px;
+    animation: slideUp 1.2s ease both;
+}
+
+.btn {
+    display: inline-block;
+    padding: 18px 32px;
+    background: var(--lavender);
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: 0.3s ease;
+    position: relative;
+    z-index: 2;
+}
+
+.btn:hover {
+    background: var(--white);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+
+/* 4. INTRODUCTION */
+
+.intro {
+    padding: 110px 15%;
+    text-align: center;
+}
+
+.intro h2 {
+    font-size: clamp(35px, 5vw, 58px);
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.intro p {
+    max-width: 700px;
+    margin: auto;
+    color: var(--grey);
+    line-height: 2;
+    font-size: 17px;
+}
+
+
+/* 5. TITRES DES PAGES */
+
+.page-header {
+    background: var(--dark);
+    color: var(--white);
+    padding: 110px 10%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.page-header::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid var(--lavender);
+    border-radius: 50%;
+    right: 10%;
+    top: 20%;
+    opacity: 0.4;
+}
+
+.page-header h1 {
+    font-size: clamp(42px, 6vw, 72px);
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.page-header p {
+    color: var(--lavender);
+    font-size: 16px;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* 6. CONTENU A PROPOS */
+
+.content {
+    padding: 90px 10%;
+}
+
+.content > h2 {
+    font-size: 30px;
+    margin: 35px 0 18px;
+    color: var(--purple);
+}
+
+.content > p {
+    max-width: 850px;
+    line-height: 2;
+    color: var(--grey);
+    font-size: 16px;
+}
+
+
+/* 7. CARTES ET SERVICES */
+
+.cards {
+    padding: 80px 10%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    padding: 45px 38px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    min-height: 210px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    height: 4px;
+    width: 0;
+    background: var(--purple);
+    top: 0;
+    left: 0;
+    transition: width 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: var(--lavender);
+    box-shadow: 0 20px 45px rgba(37,24,50,0.09);
+}
+
+.card:hover::before {
+    width: 100%;
+}
+
+.card h2,
+.card h3 {
+    font-size: 25px;
+    letter-spacing: -0.8px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    color: var(--grey);
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.card:nth-child(even) {
+    background: #eee8f3;
+}
+
+.card:nth-child(even)::before {
+    background: var(--orange);
+}
+
+
+/* 8. REALISATIONS */
+
+.project-number {
+    font-size: 11px !important;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--purple) !important;
+    margin-bottom: 25px;
+}
+
+.cards .card:nth-child(3n) {
+    background: var(--dark);
+    color: var(--white);
+}
+
+.cards .card:nth-child(3n) p:not(.project-number) {
+    color: #d4cbdc;
+}
+
+.cards .card:nth-child(3n) h2 {
+    color: var(--white);
+}
+
+
+/* 9. PAGE CONTACT */
+
+.contact-content {
+    padding: 90px 10%;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 70px;
+}
+
+.contact-info {
+    padding-top: 20px;
+}
+
+.contact-info h2,
+.contact-form h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+    margin-bottom: 30px;
+}
+
+.contact-info p {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--grey);
+    font-size: 15px;
+}
+
+.contact-form {
+    background: var(--white);
+    padding: 45px;
+    border: 1px solid var(--border);
+}
+
+.contact-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.contact-form label {
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--border);
+    outline: none;
+    background: var(--cream);
+    color: var(--dark);
+    transition: border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(86,55,121,0.1);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    margin-top: 15px;
+    padding: 18px;
+    border: none;
+    background: var(--dark);
+    color: var(--white);
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+    background: var(--purple);
+    transform: translateY(-3px);
+}
+
+
+/* 10. PIED DE PAGE */
+
+footer {
+    background: var(--dark);
+    color: var(--white);
+    padding: 40px 8%;
+    text-align: center;
+}
+
+footer p {
+    font-size: 13px;
+    color: #c9b8dc;
+    line-height: 2;
+}
+
+
+/* 11. ANIMATIONS */
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 12. RESPONSIVE TABLETTES */
+
+@media screen and (max-width: 900px) {
+
+    nav {
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    .hero {
+        padding: 100px 8%;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .contact-content {
+        gap: 35px;
+        padding: 70px 6%;
+    }
+
+    .cards {
+        padding: 65px 6%;
+    }
+}
+
+
+/* 13. RESPONSIVE MOBILES */
+
+@media screen and (max-width: 600px) {
+
+    nav {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    nav ul {
+        gap: 14px;
+    }
+
+    nav ul li a {
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 580px;
+        padding: 85px 7%;
+    }
+
+    .hero::before {
+        font-size: 230px;
+        right: 0;
+        top: 25%;
+    }
+
+    .hero::after {
+        width: 120px;
+        height: 120px;
+        right: 8%;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: -2.5px;
+    }
+
+    .hero > p:not(.subtitle) {
+        font-size: 15px;
+    }
+
+    .intro {
+        padding: 75px 8%;
+    }
+
+    .page-header {
+        padding: 80px 6%;
+    }
+
+    .page-header h1 {
+        font-size: 42px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        padding: 45px 6%;
+    }
+
+    .card {
+        padding: 35px 28px;
+    }
+
+    .content {
+        padding: 60px 7%;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        padding: 55px 6%;
+        gap: 40px;
+    }
+
+    .contact-form {
+        padding: 25px;
+    }
+
+    footer {
+        padding: 30px 6%;
+    }
+}
+
+
+/* 14. ACCESSIBILITE */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
